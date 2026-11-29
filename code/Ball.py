@@ -1,8 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-
+import random
 from code.Entity import Entity
-from code.Const import WIN_HEIGHT, WIN_WIDTH
+from code.Const import WIN_HEIGHT, WIN_WIDTH, TOP_BORDER_LIMITER, BOTTOM_BORDER_LIMITER
 
 
 class Ball(Entity):
@@ -12,8 +12,8 @@ class Ball(Entity):
         self.player2 = None
         # Static speed resulting in the ball making the same bounces once in a while.
         # Acceleration to be added in future versions after release.
-        self.speed_x = 6
-        self.speed_y = 6
+        self.speed_x = 8
+        self.speed_y = 8
 
     # Simple maneuver to have ball and players collision working, but shouldn't be like this.
     # To be reviewed and updated in future versions after release
@@ -25,10 +25,28 @@ class Ball(Entity):
         self.rect.x += self.speed_x
         self.rect.y += self.speed_y
 
-        if self.rect.top <= 12 or self.rect.bottom >= (WIN_HEIGHT - 12):
-            self.speed_y *= -1
-        if self.rect.left <= 0 or self.rect.right >= WIN_WIDTH:
-            self.speed_x *= -1
+        # Debugs ball going through screen broder by teleporting it to border limit and
+        # reversing its speed
+        if self.rect.top < TOP_BORDER_LIMITER:
+            self.rect.top = TOP_BORDER_LIMITER
+            self.speed_y = abs(self.speed_y)
+        elif self.rect.bottom > BOTTOM_BORDER_LIMITER:
+            self.rect.bottom = BOTTOM_BORDER_LIMITER
+            self.speed_y = -abs(self.speed_y)
 
-        if self.rect.colliderect(self.player1) or self.rect.colliderect(self.player2):
-            self.speed_x *= -1
+        # Players collisions mechanic
+        # Absolute values ensure ball is always going to the opposite direction and solves
+        # ball going through player glitch
+        if self.rect.colliderect(self.player1.rect):
+            self.speed_x = abs(self.speed_x)
+        elif self.rect.colliderect(self.player2.rect):
+            self.speed_x = -abs(self.speed_x)
+
+    def restart(self):
+        self.rect.center = (WIN_WIDTH / 2, WIN_HEIGHT / 2)
+        self.speed_x = 0
+        self.speed_y = 0
+
+    def serve(self):
+        self.speed_x = random.choice([-9, 9])
+        self.speed_y = random.choice([-9, 9])

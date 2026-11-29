@@ -1,17 +1,18 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import pygame
-from pygame.examples.music_drop_fade import MUSIC_DONE
 
 from code.Menu import Menu
-from code.Const import WIN_HEIGHT, WIN_WIDTH
 from code.Level import Level
+from code.Menu_ControlsScreen import Controls
+from code.Const import WIN_HEIGHT, WIN_WIDTH
 
 
 class Game:
 
     def __init__(self):
         pygame.init()
+        # pygame.display.set_icon(pygame.image.load('assets/'))
         self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT))
         pygame.display.set_caption("Ping the Pong")
 
@@ -26,6 +27,8 @@ class Game:
                 level_return = level.run()
                 pass
             elif menu_return == 1:
+                controls = Controls(self.window)
+                control_return = controls.run()
                 pass
             elif menu_return == 2:
                 # Funny song played once game quits
