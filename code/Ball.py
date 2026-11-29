@@ -12,8 +12,8 @@ class Ball(Entity):
         self.player2 = None
         # Static speed resulting in the ball making the same bounces once in a while.
         # Acceleration to be added in future versions after release.
-        self.speed_x = 7
-        self.speed_y = 7
+        self.speed_x = 8
+        self.speed_y = 8
 
     # Simple maneuver to have ball and players collision working, but shouldn't be like this.
     # To be reviewed and updated in future versions after release
@@ -48,5 +48,5 @@ class Ball(Entity):
         self.speed_y = 0
 
     def serve(self):
-        self.speed_x = random.choice([-7, 7])
-        self.speed_y = random.choice([-7, 7])
+        self.speed_x = random.choice([-9, 9])
+        self.speed_y = random.choice([-9, 9])

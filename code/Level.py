@@ -1,15 +1,13 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-from turtledemo import clock
-from xml.dom.minidom import Entity
 
 import pygame
 from pygame import Font, Surface, Rect
 
-from code.Ball import Ball
 from code.EntityFactory import EntityFactory
-from code.Const import PLAYERS_CENTERY, PLAYER1_X_AXIS, PLAYER2_X_AXIS, BALL_CENTER, WIN_WIDTH, LEVEL_SCREEN_CENTERY, \
-    XAXIS_CENTER, YAXIS_CENTER
+from code.Const import (PLAYERS_CENTERY, PLAYER1_X_AXIS, PLAYER2_X_AXIS,
+                        BALL_CENTER,
+                        WIN_WIDTH, XAXIS_CENTER, YAXIS_CENTER)
 
 
 class Level:
@@ -26,8 +24,8 @@ class Level:
         self.winner_soundeffect = pygame.mixer.Sound('assets/winner.wav')
 
     def run(self):
-        pygame.mixer_music.load('assets/placeholder_Level_Soundtrack.mp3')
-        pygame.mixer_music.set_volume(0.5)
+        pygame.mixer_music.load('assets/240 bits per mile.mp3')
+        pygame.mixer_music.set_volume(0.8)
         pygame.mixer_music.play(-1)
         fps = pygame.time.Clock()
 
