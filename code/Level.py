@@ -25,7 +25,7 @@ class Level:
 
     def run(self):
         pygame.mixer_music.load('assets/240 bits per mile.mp3')
-        pygame.mixer_music.set_volume(0.8)
+        pygame.mixer_music.set_volume(0.4)
         pygame.mixer_music.play(-1)
         fps = pygame.time.Clock()
 

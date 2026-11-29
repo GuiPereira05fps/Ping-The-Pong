@@ -20,7 +20,7 @@ class Menu:
     def run(self):
         selected_option = 0
         pygame.mixer_music.load("./assets/geoffharvey-ping-pong-427889.mp3")
-        pygame.mixer_music.set_volume(0.9)
+        pygame.mixer_music.set_volume(0.3)
         pygame.mixer_music.play(-1)
 
         while True:
